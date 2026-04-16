@@ -1,0 +1,81 @@
+NUM_GPUS: 1
+
+TRAIN:
+
+  ENABLE: False
+
+TEST:
+
+  ENABLE: True
+
+  CHECKPOINT_TEST_PATH: 'checkpoints/best_new2.pyth'
+
+DATASET:
+
+  DATASET_NAME: CelebDF
+
+  ROOT_DIR: ./Celeb-DF-v2
+
+  TRAIN_INFO_TXT: './Celeb-DF-v2/splits/test.txt'
+
+  VAL_INFO_TXT: './Celeb-DF-v2/splits/test.txt'
+
+  TEST_INFO_TXT: './Celeb-DF-v2/splits/test.txt'
+
+  IMG_SIZE: 320
+
+  SCALE_RATE: 1.1428571428571428
+
+  ROTATE_ANGLE: 10
+
+  CUTOUT_H: 10
+
+  CUTOUT_W: 10
+
+  COMPRESSION_LOW: 40
+
+  COMPRESSION_HIGH: 90
+
+  TEST_AUGMENTATIONS:
+
+    COMPOSE: [Resize, Normalize]
+
+    NORMALIZE_PARAMS: [[0.485, 0.456, 0.406], [0.229, 0.224, 0.225]]
+
+DATALOADER:
+
+  BATCH_SIZE: 4
+
+  NUM_WORKERS: 4
+
+LOSS:
+
+  LOSS_FUN: CrossEntropyLoss
+
+  LOSS_WEIGHT: 1
+
+  logits: True
+
+MODEL:
+
+  MODEL_NAME: M2TR
+
+  PRETRAINED: 'imagenet'
+
+  ESCAPE: ''
+
+  IMG_SIZE: 320
+
+  BACKBONE: efficientnet-b4
+
+  DEPTH: 4
+
+  TEXTURE_LAYER: b2
+
+  FEATURE_LAYER: final
+
+  NUM_CLASSES: 2
+
+  DROP_RATIO: 0.5
+
+  HAS_DECODER: False

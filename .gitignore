@@ -1,0 +1,20 @@
+# Dataset and model artifacts
+checkpoints/*.pyth
+checkpoints/*.pth
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local env files
+.venv/
+venv/
+
+# Editor/system
+.DS_Store
+
+# Local backup of old git history
+.git_backup_20260416/

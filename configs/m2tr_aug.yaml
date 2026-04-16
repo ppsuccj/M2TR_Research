@@ -1,0 +1,86 @@
+NUM_GPUS: 1
+TRAIN:
+  ENABLE: True
+  MAX_EPOCH: 30
+  LOG_STEP: 1000
+  CHECKPOINT_PERIOD: 0
+  CHECKPOINT_EPOCH_RESET: True
+TEST:
+  ENABLE: True
+DATASET:
+  DATASET_NAME: FFDF
+  ROOT_DIR: ./FaceForensics++
+  TRAIN_INFO_TXT: './FaceForensics++/splits/train_face_c23.txt'
+  VAL_INFO_TXT: './FaceForensics++/splits/val_face_c23.txt'
+  TEST_INFO_TXT: './FaceForensics++/splits/test_face_c23.txt'
+  IMG_SIZE: 320
+  SCALE_RATE: 1.1428571428571428
+  ROTATE_ANGLE: 10
+  CUTOUT_H: 10
+  CUTOUT_W: 10
+  COMPRESSION_LOW: 70
+  COMPRESSION_HIGH: 100
+  TRAIN_AUGMENTATIONS:
+    COMPOSE:
+      [
+        [
+          ChannelDropout,
+          ToGray
+        ],
+        [
+          ColorJitter,
+          RandomBrightnessContrast,
+          HueSaturationValue,
+          CLAHE,
+          RandomGamma,
+          Sharpen
+        ],
+        [
+          GaussianBlur,
+          GlassBlur,
+          MotionBlur,
+          MedianBlur,
+          GaussNoise,
+          ISONoise,
+          Blur,
+          Downscale
+        ],
+        HorizontalFlip,
+        Rotate,
+        CoarseDropout,
+        ImageCompression,
+        Resize,
+        Normalize
+      ]
+    ROTATE_PARAMS: [10]
+    COARSE_DROPOUT_PARAMS: [10, 10, 10]
+    DOWNSCALE_PARAMS: [0.25, 0.5]
+    COMPRESSION_PARAMS: [70, 100]
+    NORMALIZE_PARAMS: [[0.485, 0.456, 0.406], [0.229, 0.224, 0.225]]
+DATALOADER:
+  BATCH_SIZE: 8
+  NUM_WORKERS: 4
+LOSS:
+  LOSS_FUN: ICCLoss
+  LOSS_WEIGHT: 1
+  logits: True
+MODEL:
+  MODEL_NAME: M2TR
+  PRETRAINED: 'imagenet'
+  ESCAPE: ''
+  IMG_SIZE: 320
+  BACKBONE: efficientnet-b4
+  DEPTH: 4
+  TEXTURE_LAYER: b2
+  FEATURE_LAYER: final
+  NUM_CLASSES: 2
+  DROP_RATIO: 0.5
+  HAS_DECODER: False
+OPTIMIZER:
+  OPTIMIZER_METHOD: adamw
+  BASE_LR: 0.0001
+  WEIGHT_DECAY: 0.00005
+  EPS: 0.00000001
+SCHEDULER:
+  WARMUP_EPOCHS: 0
+  WARMUP_LR: 0.000001
